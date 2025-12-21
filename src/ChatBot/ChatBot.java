@@ -30,11 +30,32 @@ public class ChatBot {
 
         System.out.println();
         System.out.println("Now I will prove to you that I can count to any number you want!");
-
         int userInp = scanner.nextInt();
-
         for (int i = 0; i <= userInp; i++) {
             System.out.println(i + "!");
         }
+
+        System.out.println();
+        System.out.println("Let's test your programming knowledge.");
+        System.out.println("Why do we use methods in Java?");
+
+        System.out.println("1. To repeat code");
+        System.out.println("2. To decompose a program into smaller parts");
+        System.out.println("3. To make the code longer");
+        System.out.println("4. To avoid using variables");
+
+        int answer;
+        while (true) {
+            answer = scanner.nextInt();
+
+            if (answer == 2) {
+                System.out.println("Completed, have a nice day!");
+                break;
+            } else {
+                System.out.println("Please, try again.");
+            }
+        }
+
+        System.out.println("Congratulations, have a nice day!");
     }
 }
