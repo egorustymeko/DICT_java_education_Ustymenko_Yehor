@@ -3,57 +3,96 @@ package TicTacToe;
 import java.util.Scanner;
 
 public class TicTacToe {
+    private static char[] field = {'_', '_', '_', '_', '_', '_', '_', '_', '_'};
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        printField();
 
-        System.out.print("Enter cells: ");
-        String cells = scanner.nextLine();
-
-        char[] field = cells.toCharArray();
-        printField(field);
+        char currentPlayer = 'X';
 
         while (true) {
             System.out.print("Enter the coordinates: ");
             String input = scanner.nextLine();
             String[] coords = input.split("\\s+");
 
-            if (coords.length != 2) {
+            if (coords.length != 2 || !isNumeric(coords[0]) || !isNumeric(coords[1])) {
                 System.out.println("You should enter numbers!");
                 continue;
             }
 
-            if (!isNumeric(coords[0]) || !isNumeric(coords[1])) {
-                System.out.println("You should enter numbers!");
-                continue;
-            }
+            int row = Integer.parseInt(coords[0]);  // спочатку рядок
+            int col = Integer.parseInt(coords[1]);  // потім стовпець
 
-            int x = Integer.parseInt(coords[0]);
-            int y = Integer.parseInt(coords[1]);
-
-            if (x < 1 || x > 3 || y < 1 || y > 3) {
+            if (row < 1 || row > 3 || col < 1 || col > 3) {
                 System.out.println("Coordinates should be from 1 to 3!");
                 continue;
             }
 
-            int index = (3 - y) * 3 + (x - 1); // (1,1) → index 6, (3,3) → index 2
+            int index = (row - 1) * 3 + (col - 1);  // новий спосіб обчислення індексу
+
             if (field[index] != '_') {
                 System.out.println("This cell is occupied! Choose another one!");
                 continue;
             }
 
-            field[index] = 'X';
-            break;
-        }
+            field[index] = currentPlayer;
+            printField();
 
-        printField(field);
+            String result = analyzeGame();
+            if (result.equals("X wins") || result.equals("O wins") || result.equals("Draw")) {
+                System.out.println(result);
+                break;
+            }
+
+            currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+        }
     }
 
-    private static void printField(char[] f) {
+    private static void printField() {
         System.out.println("---------");
-        System.out.println("| " + f[0] + " " + f[1] + " " + f[2] + " |");
-        System.out.println("| " + f[3] + " " + f[4] + " " + f[5] + " |");
-        System.out.println("| " + f[6] + " " + f[7] + " " + f[8] + " |");
+        System.out.println("| " + field[0] + " " + field[1] + " " + field[2] + " |");
+        System.out.println("| " + field[3] + " " + field[4] + " " + field[5] + " |");
+        System.out.println("| " + field[6] + " " + field[7] + " " + field[8] + " |");
         System.out.println("---------");
+    }
+
+    private static String analyzeGame() {
+        int xCount = 0, oCount = 0;
+        for (char c : field) {
+            if (c == 'X') xCount++;
+            else if (c == 'O') oCount++;
+        }
+
+        if (Math.abs(xCount - oCount) > 1) {
+            return "Impossible";
+        }
+
+        boolean xWins = checkWin('X');
+        boolean oWins = checkWin('O');
+
+        if (xWins && oWins) return "Impossible";
+        if (xWins) return "X wins";
+        if (oWins) return "O wins";
+        if (!new String(field).contains("_")) return "Draw";
+
+        return "Game not finished";
+    }
+
+    private static boolean checkWin(char player) {
+        // Рядки
+        for (int i = 0; i < 3; i++) {
+            if (field[i * 3] == player && field[i * 3 + 1] == player && field[i * 3 + 2] == player)
+                return true;
+        }
+        // Стовпці
+        for (int i = 0; i < 3; i++) {
+            if (field[i] == player && field[i + 3] == player && field[i + 6] == player)
+                return true;
+        }
+        // Діагоналі
+        return (field[0] == player && field[4] == player && field[8] == player) ||
+                (field[2] == player && field[4] == player && field[6] == player);
     }
 
     private static boolean isNumeric(String str) {
