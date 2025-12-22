@@ -7,16 +7,28 @@ public class Hangman {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
+        System.out.println("HANGMAN");
+
+        while (true) {
+            System.out.print("Type \"play\" to play the game, \"exit\" to quit: ");
+            String command = scanner.nextLine();
+            if ("exit".equals(command)) {
+                break;
+            } else if ("play".equals(command)) {
+                playGame(scanner);
+            }
+        }
+    }
+
+    private static void playGame(Scanner scanner) {
         Random random = new Random();
         String word = WORDS.get(random.nextInt(WORDS.size()));
 
         char[] guessed = new char[word.length()];
         Arrays.fill(guessed, '-');
         Set<Character> tried = new HashSet<>();
-
         int attempts = 8;
-
-        System.out.println("HANGMAN");
 
         while (attempts > 0) {
             System.out.println();
