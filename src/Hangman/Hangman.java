@@ -22,22 +22,27 @@ public class Hangman {
             System.out.print("Input a letter: ");
             char letter = scanner.nextLine().charAt(0);
 
-            boolean found = false;
-            for (int i = 0; i < word.length(); i++) {
-                if (word.charAt(i) == letter) {
-                    guessed[i] = letter;
-                    found = true;
+            if (word.indexOf(letter) == -1) {
+                System.out.println("That letter doesn't appear in the word");
+                attempts--;
+            } else if (new String(guessed).indexOf(letter) != -1) {
+                System.out.println("No improvements");
+                attempts--;
+            } else {
+                for (int i = 0; i < word.length(); i++) {
+                    if (word.charAt(i) == letter) {
+                        guessed[i] = letter;
+                    }
                 }
             }
 
-            if (!found) {
-                System.out.println("That letter doesn't appear in the word");
+            if (new String(guessed).equals(word)) {
+                System.out.println("You guessed the word!");
+                System.out.println("You survived!");
+                return;
             }
-
-            attempts--;
         }
 
-        System.out.println("Thanks for playing!");
-        System.out.println("We'll see how well you did in the next stage");
+        System.out.println("You lost!");
     }
 }
