@@ -12,21 +12,38 @@ public class Hangman {
 
         char[] guessed = new char[word.length()];
         Arrays.fill(guessed, '-');
+        Set<Character> tried = new HashSet<>();
 
         int attempts = 8;
 
         System.out.println("HANGMAN");
 
         while (attempts > 0) {
+            System.out.println();
             System.out.println(new String(guessed));
             System.out.print("Input a letter: ");
-            char letter = scanner.nextLine().charAt(0);
+            String input = scanner.nextLine();
+
+            if (input.length() != 1) {
+                System.out.println("You should input a single letter");
+                continue;
+            }
+
+            char letter = input.charAt(0);
+            if (letter < 'a' || letter > 'z') {
+                System.out.println("Please enter a lowercase English letter");
+                continue;
+            }
+
+            if (tried.contains(letter)) {
+                System.out.println("You've already guessed this letter");
+                continue;
+            }
+
+            tried.add(letter);
 
             if (word.indexOf(letter) == -1) {
                 System.out.println("That letter doesn't appear in the word");
-                attempts--;
-            } else if (new String(guessed).indexOf(letter) != -1) {
-                System.out.println("No improvements");
                 attempts--;
             } else {
                 for (int i = 0; i < word.length(); i++) {
@@ -34,12 +51,11 @@ public class Hangman {
                         guessed[i] = letter;
                     }
                 }
-            }
-
-            if (new String(guessed).equals(word)) {
-                System.out.println("You guessed the word!");
-                System.out.println("You survived!");
-                return;
+                if (new String(guessed).equals(word)) {
+                    System.out.println("\nYou guessed the word " + word + "!");
+                    System.out.println("You survived!");
+                    return;
+                }
             }
         }
 
