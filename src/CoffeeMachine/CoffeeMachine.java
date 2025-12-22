@@ -10,16 +10,25 @@ public class CoffeeMachine {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        System.out.println("Write how many ml of water the coffee machine has:");
+        int water = scanner.nextInt();
+        System.out.println("Write how many ml of milk the coffee machine has:");
+        int milk = scanner.nextInt();
+        System.out.println("Write how many grams of coffee beans the coffee machine has:");
+        int beans = scanner.nextInt();
         System.out.println("Write how many cups of coffee you will need:");
-        int cups = scanner.nextInt();
+        int neededCups = scanner.nextInt();
 
-        int waterNeeded = cups * WATER_PER_CUP;
-        int milkNeeded = cups * MILK_PER_CUP;
-        int beansNeeded = cups * BEANS_PER_CUP;
+        int maxCups = Math.min(water / WATER_PER_CUP,
+                Math.min(milk / MILK_PER_CUP, beans / BEANS_PER_CUP));
 
-        System.out.println("For " + cups + " cups of coffee you will need:");
-        System.out.println(waterNeeded + " ml of water");
-        System.out.println(milkNeeded + " ml of milk");
-        System.out.println(beansNeeded + " g of coffee beans");
+        if (maxCups == neededCups) {
+            System.out.println("Yes, I can make that amount of coffee");
+        } else if (maxCups > neededCups) {
+            System.out.println("Yes, I can make that amount of coffee (and even " +
+                    (maxCups - neededCups) + " more than that)");
+        } else {
+            System.out.println("No, I can make only " + maxCups + " cups of coffee");
+        }
     }
 }
