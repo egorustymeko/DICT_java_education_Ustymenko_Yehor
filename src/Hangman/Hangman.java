@@ -10,8 +10,17 @@ public class Hangman {
         Random random = new Random();
         String word = WORDS.get(random.nextInt(WORDS.size()));
 
+        StringBuilder hint = new StringBuilder();
+        for (int i = 0; i < word.length(); i++) {
+            if (i < 2) {
+                hint.append(word.charAt(i));
+            } else {
+                hint.append('-');
+            }
+        }
+
         System.out.println("HANGMAN");
-        System.out.print("Guess the word: ");
+        System.out.print("Guess the word " + hint + ": ");
         String guess = scanner.nextLine();
 
         if (guess.equals(word)) {
