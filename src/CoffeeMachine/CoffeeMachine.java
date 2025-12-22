@@ -11,31 +11,47 @@ public class CoffeeMachine {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        String action;
 
-        printState();
+        while (true) {
+            System.out.println("Write action (buy, fill, take, remaining, exit):");
+            action = scanner.next();
 
-        System.out.println("Write action (buy, fill, take):");
-        String action = scanner.next();
-
-        switch (action) {
-            case "buy":
-                System.out.println("What do you want to buy? 1 - espresso, 2 - latte, 3 - cappuccino:");
-                int choice = scanner.nextInt();
-                buyCoffee(choice);
-                break;
-            case "fill":
-                fillMachine(scanner);
-                break;
-            case "take":
-                takeMoney();
-                break;
+            switch (action) {
+                case "buy":
+                    buyCoffee(scanner);
+                    break;
+                case "fill":
+                    fillMachine(scanner);
+                    break;
+                case "take":
+                    takeMoney();
+                    break;
+                case "remaining":
+                    printState();
+                    break;
+                case "exit":
+                    return;
+                default:
+                    System.out.println("Unknown action");
+            }
         }
-
-        printState();
     }
 
-    private static void buyCoffee(int choice) {
-        switch (choice) {
+    private static void buyCoffee(Scanner scanner) {
+        System.out.println("What do you want to buy? 1 - espresso, 2 - latte, 3 - cappuccino, back – to main menu:");
+        String choice = scanner.next();
+
+        if ("back".equals(choice)) return;
+
+        int coffeeType = Integer.parseInt(choice);
+        if (!canMake(coffeeType)) {
+            System.out.println("Sorry, not enough resources!");
+            return;
+        }
+
+        System.out.println("I have enough resources, making you a coffee!");
+        switch (coffeeType) {
             case 1: // espresso
                 water -= 250;
                 beans -= 16;
@@ -59,14 +75,27 @@ public class CoffeeMachine {
         }
     }
 
+    private static boolean canMake(int type) {
+        switch (type) {
+            case 1:
+                return water >= 250 && beans >= 16 && cups >= 1;
+            case 2:
+                return water >= 350 && milk >= 75 && beans >= 20 && cups >= 1;
+            case 3:
+                return water >= 200 && milk >= 100 && beans >= 12 && cups >= 1;
+            default:
+                return false;
+        }
+    }
+
     private static void fillMachine(Scanner scanner) {
-        System.out.println("Write how many ml of water you want to add:");
+        System.out.println("Write how many ml of water do you want to add:");
         water += scanner.nextInt();
-        System.out.println("Write how many ml of milk you want to add:");
+        System.out.println("Write how many ml of milk do you want to add:");
         milk += scanner.nextInt();
-        System.out.println("Write how many grams of coffee beans you want to add:");
+        System.out.println("Write how many grams of coffee beans do you want to add:");
         beans += scanner.nextInt();
-        System.out.println("Write how many disposable coffee cups you want to add:");
+        System.out.println("Write how many disposable cups of coffee do you want to add:");
         cups += scanner.nextInt();
     }
 
