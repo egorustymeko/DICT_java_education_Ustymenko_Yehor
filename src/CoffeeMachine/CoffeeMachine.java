@@ -1,13 +1,25 @@
 package CoffeeMachine;
 
+import java.util.Scanner;
+
 public class CoffeeMachine {
+    private static final int WATER_PER_CUP = 200;
+    private static final int MILK_PER_CUP = 50;
+    private static final int BEANS_PER_CUP = 15;
+
     public static void main(String[] args) {
-        System.out.println("Starting to make a coffee");
-        System.out.println("Grinding coffee beans");
-        System.out.println("Boiling water");
-        System.out.println("Mixing boiled water with crushed coffee beans");
-        System.out.println("Pouring coffee into the cup");
-        System.out.println("Pouring some milk into the cup");
-        System.out.println("Coffee is ready!");
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Write how many cups of coffee you will need:");
+        int cups = scanner.nextInt();
+
+        int waterNeeded = cups * WATER_PER_CUP;
+        int milkNeeded = cups * MILK_PER_CUP;
+        int beansNeeded = cups * BEANS_PER_CUP;
+
+        System.out.println("For " + cups + " cups of coffee you will need:");
+        System.out.println(waterNeeded + " ml of water");
+        System.out.println(milkNeeded + " ml of milk");
+        System.out.println(beansNeeded + " g of coffee beans");
     }
 }
