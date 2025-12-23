@@ -5,7 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="95e3e7a4-a0c5-483f-9e1d-36931204f470" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/sample_project/CreditCalculator/CreditCalculator.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/sample_project/CreditCalculator/CreditCalculator.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/CreditCalculator/CreditCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CreditCalculator/CreditCalculator.java" afterDir="false" />
     </list>

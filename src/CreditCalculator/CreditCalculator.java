@@ -1,73 +1,107 @@
 package CreditCalculator;
 
-import java.util.Scanner;
-import java.lang.Math;
-
 public class CreditCalculator {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        String type = System.getProperty("type");
+        String principalStr = System.getProperty("principal");
+        String periodsStr = System.getProperty("periods");
+        String interestStr = System.getProperty("interest");
+        String paymentStr = System.getProperty("payment");
 
-        System.out.println("What do you want to calculate?");
-        System.out.println("type \"n\" for number of monthly payments,");
-        System.out.println("type \"a\" for annuity monthly payment amount,");
-        System.out.println("type \"p\" for loan principal:");
-        String choice = scanner.next();
-
-        if (choice.equals("n")) {
-            System.out.println("Enter the loan principal:");
-            double principal = scanner.nextDouble(); // ✅ Використовуйте nextDouble()
-            System.out.println("Enter the monthly payment:");
-            double payment = scanner.nextDouble();
-            System.out.println("Enter the loan interest:");
-            double interest = scanner.nextDouble();
-
-            double i = interest / (12 * 100);
-            double n = Math.log(payment / (payment - i * principal)) / Math.log(1 + i);
-            int months = (int) Math.ceil(n);
-
-            int years = months / 12;
-            int remainingMonths = months % 12;
-
-            StringBuilder result = new StringBuilder("It will take ");
-            if (years > 0) {
-                result.append(years).append(years == 1 ? " year" : " years");
-                if (remainingMonths > 0) result.append(" and ");
-            }
-            if (remainingMonths > 0) {
-                result.append(remainingMonths).append(remainingMonths == 1 ? " month" : " months");
-            }
-            result.append(" to repay this loan!");
-            System.out.println(result.toString());
-
-        } else if (choice.equals("a")) {
-            System.out.println("Enter the loan principal:");
-            double principal = scanner.nextDouble();
-            System.out.println("Enter the number of periods:");
-            int periods = scanner.nextInt(); // ✅ Це ціле число
-            System.out.println("Enter the loan interest:");
-            double interest = scanner.nextDouble();
-
-            double i = interest / (12 * 100);
-            double payment = principal * (i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1);
-            int monthlyPayment = (int) Math.ceil(payment); // Округлюємо вгору
-
-            System.out.println("Your monthly payment = " + monthlyPayment + "!");
-
-        } else if (choice.equals("p")) {
-            System.out.println("Enter the annuity payment:");
-            double payment = scanner.nextDouble();
-            System.out.println("Enter the number of periods:");
-            int periods = scanner.nextInt();
-            System.out.println("Enter the loan interest:");
-            double interest = scanner.nextDouble();
-
-            double i = interest / (12 * 100);
-            double principal = payment / ((i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1));
-            int loanPrincipal = (int) Math.floor(principal); // Округлюємо вниз
-
-            System.out.println("Your loan principal = " + loanPrincipal + "!");
+        // Перевірка наявності type
+        if (type == null || (!type.equals("annuity") && !type.equals("diff"))) {
+            System.out.println("Incorrect parameters");
+            return;
         }
 
-        scanner.close();
+        // Перевірка обов'язкового interest
+        if (interestStr == null) {
+            System.out.println("Incorrect parameters");
+            return;
+        }
+
+        double principal = principalStr != null ? Double.parseDouble(principalStr) : -1;
+        int periods = periodsStr != null ? Integer.parseInt(periodsStr) : -1;
+        double interest = Double.parseDouble(interestStr);
+        double payment = paymentStr != null ? Double.parseDouble(paymentStr) : -1;
+
+        // Перевірка від'ємних значень
+        if ((principalStr != null && principal <= 0) ||
+                (periodsStr != null && periods <= 0) ||
+                interest <= 0 ||
+                (paymentStr != null && payment <= 0)) {
+            System.out.println("Incorrect parameters");
+            return;
+        }
+
+        double i = interest / (12 * 100);
+
+        if (type.equals("diff")) {
+            // Для diff не дозволяється вказувати payment
+            if (paymentStr != null) {
+                System.out.println("Incorrect parameters");
+                return;
+            }
+            if (principalStr == null || periodsStr == null || interestStr == null) {
+                System.out.println("Incorrect parameters");
+                return;
+            }
+
+            long totalPaid = 0;
+            for (int m = 1; m <= periods; m++) {
+                double diffPayment = principal / periods + i * (principal - (principal * (m - 1)) / periods);
+                int paymentRounded = (int) Math.ceil(diffPayment);
+                totalPaid += paymentRounded;
+                System.out.println("Month " + m + ": payment is " + paymentRounded);
+            }
+            long overpayment = totalPaid - (long) principal;
+            System.out.println("Overpayment = " + overpayment);
+
+        } else if (type.equals("annuity")) {
+            int validInputs = 0;
+            if (principalStr != null) validInputs++;
+            if (periodsStr != null) validInputs++;
+            if (paymentStr != null) validInputs++;
+            if (interestStr != null) validInputs++;
+
+            if (validInputs < 3) {
+                System.out.println("Incorrect parameters");
+                return;
+            }
+
+            if (principalStr == null) {
+                // шукаємо principal
+                double P = payment / ((i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1));
+                long loanPrincipal = (long) Math.floor(P);
+                System.out.println("Your loan principal = " + loanPrincipal + "!");
+                long overpayment = (long) (payment * periods - loanPrincipal);
+                System.out.println("Overpayment = " + overpayment);
+            } else if (periodsStr == null) {
+                // шукаємо periods
+                double n = Math.log(payment / (payment - i * principal)) / Math.log(1 + i);
+                int months = (int) Math.ceil(n);
+                int years = months / 12;
+                int remainingMonths = months % 12;
+                StringBuilder msg = new StringBuilder("It will take ");
+                if (years > 0) {
+                    msg.append(years).append(years == 1 ? " year" : " years");
+                    if (remainingMonths > 0) msg.append(" and ");
+                }
+                if (remainingMonths > 0) {
+                    msg.append(remainingMonths).append(remainingMonths == 1 ? " month" : " months");
+                }
+                msg.append(" to repay this loan!");
+                System.out.println(msg.toString());
+                long overpayment = (long) (payment * months - principal);
+                System.out.println("Overpayment = " + overpayment);
+            } else if (paymentStr == null) {
+                // шукаємо payment
+                double A = principal * (i * Math.pow(1 + i, periods)) / (Math.pow(1 + i, periods) - 1);
+                long monthlyPayment = (long) Math.ceil(A);
+                System.out.println("Your monthly payment = " + monthlyPayment + "!");
+                long overpayment = monthlyPayment * periods - (long) principal;
+                System.out.println("Overpayment = " + overpayment);
+            }
+        }
     }
 }
