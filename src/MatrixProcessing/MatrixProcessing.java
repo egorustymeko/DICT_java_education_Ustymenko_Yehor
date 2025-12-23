@@ -21,6 +21,9 @@ public class MatrixProcessing {
                 case 3:
                     multiplyMatricesMenu();
                     break;
+                case 4:
+                    transposeMenu();
+                    break;
                 default:
                     System.out.println("Invalid choice");
             }
@@ -31,8 +34,80 @@ public class MatrixProcessing {
         System.out.println("1. Add matrices");
         System.out.println("2. Multiply matrix by a constant");
         System.out.println("3. Multiply matrices");
+        System.out.println("4. Transpose matrix");
         System.out.println("0. Exit");
         System.out.print("Your choice: ");
+    }
+
+    private static void transposeMenu() {
+        System.out.println("1. Main diagonal");
+        System.out.println("2. Side diagonal");
+        System.out.println("3. Vertical line");
+        System.out.println("4. Horizontal line");
+        System.out.print("Your choice: ");
+        int type = scanner.nextInt();
+
+        System.out.println("Enter matrix size:");
+        int n = scanner.nextInt(), m = scanner.nextInt();
+        System.out.println("Enter matrix:");
+        double[][] matrix = readMatrix(n, m);
+
+        double[][] result;
+        switch (type) {
+            case 1:
+                result = transposeMain(matrix);
+                break;
+            case 2:
+                result = transposeSide(matrix);
+                break;
+            case 3:
+                result = transposeVertical(matrix);
+                break;
+            case 4:
+                result = transposeHorizontal(matrix);
+                break;
+            default:
+                return;
+        }
+
+        System.out.println("The result is:");
+        printMatrix(result);
+    }
+
+    private static double[][] transposeMain(double[][] m) {
+        int r = m.length, c = m[0].length;
+        double[][] t = new double[c][r];
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                t[j][i] = m[i][j];
+        return t;
+    }
+
+    private static double[][] transposeSide(double[][] m) {
+        int r = m.length, c = m[0].length;
+        double[][] t = new double[c][r];
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                t[c - 1 - j][r - 1 - i] = m[i][j];
+        return t;
+    }
+
+    private static double[][] transposeVertical(double[][] m) {
+        int r = m.length, c = m[0].length;
+        double[][] t = new double[r][c];
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                t[i][j] = m[i][c - 1 - j];
+        return t;
+    }
+
+    private static double[][] transposeHorizontal(double[][] m) {
+        int r = m.length, c = m[0].length;
+        double[][] t = new double[r][c];
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                t[i][j] = m[r - 1 - i][j];
+        return t;
     }
 
     private static void addMatricesMenu() {
