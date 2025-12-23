@@ -6,20 +6,13 @@ public class MatrixProcessing {
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        int rowsA = scanner.nextInt();
-        int colsA = scanner.nextInt();
-        double[][] A = readMatrix(rowsA, colsA);
+        int rows = scanner.nextInt();
+        int cols = scanner.nextInt();
+        double[][] matrix = readMatrix(rows, cols);
+        double constant = scanner.nextDouble();
 
-        int rowsB = scanner.nextInt();
-        int colsB = scanner.nextInt();
-        double[][] B = readMatrix(rowsB, colsB);
-
-        if (rowsA != rowsB || colsA != colsB) {
-            System.out.println("ERROR");
-        } else {
-            double[][] result = addMatrices(A, B);
-            printMatrix(result);
-        }
+        double[][] result = multiplyByConstant(matrix, constant);
+        printMatrix(result);
     }
 
     private static double[][] readMatrix(int rows, int cols) {
@@ -32,12 +25,12 @@ public class MatrixProcessing {
         return matrix;
     }
 
-    private static double[][] addMatrices(double[][] a, double[][] b) {
-        int r = a.length, c = a[0].length;
+    private static double[][] multiplyByConstant(double[][] matrix, double k) {
+        int r = matrix.length, c = matrix[0].length;
         double[][] res = new double[r][c];
         for (int i = 0; i < r; i++)
             for (int j = 0; j < c; j++)
-                res[i][j] = a[i][j] + b[i][j];
+                res[i][j] = matrix[i][j] * k;
         return res;
     }
 
