@@ -27,6 +27,9 @@ public class MatrixProcessing {
                 case 5:
                     determinantMenu();
                     break;
+                case 6:
+                    inverseMenu();
+                    break;
                 default:
                     System.out.println("Invalid choice");
             }
@@ -39,8 +42,45 @@ public class MatrixProcessing {
         System.out.println("3. Multiply matrices");
         System.out.println("4. Transpose matrix");
         System.out.println("5. Calculate a determinant");
+        System.out.println("6. Inverse matrix");
         System.out.println("0. Exit");
         System.out.print("Your choice: ");
+    }
+
+    private static void inverseMenu() {
+        System.out.println("Enter matrix size:");
+        int n = scanner.nextInt(), m = scanner.nextInt();
+        if (n != m) {
+            System.out.println("This is not a square matrix!");
+            return;
+        }
+        System.out.println("Enter matrix:");
+        double[][] matrix = readMatrix(n, n);
+
+        double det = calculateDeterminant(matrix);
+        if (Math.abs(det) < 1e-10) {
+            System.out.println("This matrix doesn't have an inverse.");
+            return;
+        }
+
+        double[][] adjugate = getAdjugate(matrix);
+        double[][] inverse = multiplyByConstant(adjugate, 1.0 / det);
+
+        System.out.println("The result is:");
+        printMatrix(inverse);
+    }
+
+    private static double[][] getAdjugate(double[][] matrix) {
+        int n = matrix.length;
+        double[][] cofactor = new double[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                double[][] minor = getMinor(matrix, i, j);
+                double detMinor = calculateDeterminant(minor);
+                cofactor[i][j] = Math.pow(-1, i + j) * detMinor;
+            }
+        }
+        return transposeMain(cofactor);
     }
 
     private static void determinantMenu() {
