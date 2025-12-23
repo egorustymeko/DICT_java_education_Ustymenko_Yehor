@@ -6,13 +6,82 @@ public class MatrixProcessing {
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        int rows = scanner.nextInt();
-        int cols = scanner.nextInt();
-        double[][] matrix = readMatrix(rows, cols);
-        double constant = scanner.nextDouble();
+        while (true) {
+            showMenu();
+            int choice = scanner.nextInt();
+            if (choice == 0) break;
 
-        double[][] result = multiplyByConstant(matrix, constant);
-        printMatrix(result);
+            switch (choice) {
+                case 1:
+                    addMatricesMenu();
+                    break;
+                case 2:
+                    multiplyByConstantMenu();
+                    break;
+                case 3:
+                    multiplyMatricesMenu();
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
+    }
+
+    private static void showMenu() {
+        System.out.println("1. Add matrices");
+        System.out.println("2. Multiply matrix by a constant");
+        System.out.println("3. Multiply matrices");
+        System.out.println("0. Exit");
+        System.out.print("Your choice: ");
+    }
+
+    private static void addMatricesMenu() {
+        System.out.println("Enter size of first matrix:");
+        int r1 = scanner.nextInt(), c1 = scanner.nextInt();
+        System.out.println("Enter first matrix:");
+        double[][] A = readMatrix(r1, c1);
+
+        System.out.println("Enter size of second matrix:");
+        int r2 = scanner.nextInt(), c2 = scanner.nextInt();
+        System.out.println("Enter second matrix:");
+        double[][] B = readMatrix(r2, c2);
+
+        if (r1 != r2 || c1 != c2) {
+            System.out.println("The operation cannot be performed.");
+        } else {
+            System.out.println("The result is:");
+            printMatrix(addMatrices(A, B));
+        }
+    }
+
+    private static void multiplyByConstantMenu() {
+        System.out.println("Enter size of matrix:");
+        int r = scanner.nextInt(), c = scanner.nextInt();
+        System.out.println("Enter matrix:");
+        double[][] m = readMatrix(r, c);
+        System.out.println("Enter constant:");
+        double k = scanner.nextDouble();
+        System.out.println("The result is:");
+        printMatrix(multiplyByConstant(m, k));
+    }
+
+    private static void multiplyMatricesMenu() {
+        System.out.println("Enter size of first matrix:");
+        int r1 = scanner.nextInt(), c1 = scanner.nextInt();
+        System.out.println("Enter first matrix:");
+        double[][] A = readMatrix(r1, c1);
+
+        System.out.println("Enter size of second matrix:");
+        int r2 = scanner.nextInt(), c2 = scanner.nextInt();
+        System.out.println("Enter second matrix:");
+        double[][] B = readMatrix(r2, c2);
+
+        if (c1 != r2) {
+            System.out.println("The operation cannot be performed.");
+        } else {
+            System.out.println("The result is:");
+            printMatrix(multiplyMatrices(A, B));
+        }
     }
 
     private static double[][] readMatrix(int rows, int cols) {
@@ -25,6 +94,15 @@ public class MatrixProcessing {
         return matrix;
     }
 
+    private static double[][] addMatrices(double[][] a, double[][] b) {
+        int r = a.length, c = a[0].length;
+        double[][] res = new double[r][c];
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                res[i][j] = a[i][j] + b[i][j];
+        return res;
+    }
+
     private static double[][] multiplyByConstant(double[][] matrix, double k) {
         int r = matrix.length, c = matrix[0].length;
         double[][] res = new double[r][c];
@@ -34,11 +112,25 @@ public class MatrixProcessing {
         return res;
     }
 
+    private static double[][] multiplyMatrices(double[][] a, double[][] b) {
+        int r1 = a.length, c1 = a[0].length;
+        int c2 = b[0].length;
+        double[][] res = new double[r1][c2];
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++) {
+                for (int k = 0; k < c1; k++) {
+                    res[i][j] += a[i][k] * b[k][j];
+                }
+            }
+        }
+        return res;
+    }
+
     private static void printMatrix(double[][] m) {
         for (double[] row : m) {
             for (double val : row) {
                 if (val == (long) val) System.out.print((long) val + " ");
-                else System.out.print(val + " ");
+                else System.out.printf("%.2f ", val);
             }
             System.out.println();
         }
