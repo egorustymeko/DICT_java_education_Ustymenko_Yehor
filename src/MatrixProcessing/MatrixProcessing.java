@@ -24,6 +24,9 @@ public class MatrixProcessing {
                 case 4:
                     transposeMenu();
                     break;
+                case 5:
+                    determinantMenu();
+                    break;
                 default:
                     System.out.println("Invalid choice");
             }
@@ -35,8 +38,57 @@ public class MatrixProcessing {
         System.out.println("2. Multiply matrix by a constant");
         System.out.println("3. Multiply matrices");
         System.out.println("4. Transpose matrix");
+        System.out.println("5. Calculate a determinant");
         System.out.println("0. Exit");
         System.out.print("Your choice: ");
+    }
+
+    private static void determinantMenu() {
+        System.out.println("Enter matrix size:");
+        int n = scanner.nextInt(), m = scanner.nextInt();
+        if (n != m) {
+            System.out.println("This is not a square matrix!");
+            return;
+        }
+        System.out.println("Enter matrix:");
+        double[][] matrix = readMatrix(n, n);
+        double det = calculateDeterminant(matrix);
+        System.out.println("The result is:");
+        if (det == (long) det) {
+            System.out.println((long) det);
+        } else {
+            System.out.printf("%.2f%n", det);
+        }
+    }
+
+    private static double calculateDeterminant(double[][] matrix) {
+        int n = matrix.length;
+        if (n == 1) return matrix[0][0];
+        if (n == 2) return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
+
+        double det = 0;
+        for (int col = 0; col < n; col++) {
+            double[][] minor = getMinor(matrix, 0, col);
+            det += Math.pow(-1, col) * matrix[0][col] * calculateDeterminant(minor);
+        }
+        return det;
+    }
+
+    private static double[][] getMinor(double[][] matrix, int excludeRow, int excludeCol) {
+        int n = matrix.length - 1;
+        double[][] minor = new double[n][n];
+        int r = 0;
+        for (int i = 0; i < matrix.length; i++) {
+            if (i == excludeRow) continue;
+            int c = 0;
+            for (int j = 0; j < matrix[i].length; j++) {
+                if (j == excludeCol) continue;
+                minor[r][c] = matrix[i][j];
+                c++;
+            }
+            r++;
+        }
+        return minor;
     }
 
     private static void transposeMenu() {
